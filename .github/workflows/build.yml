@@ -1,0 +1,26 @@
+name: Build USB Detector
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Install USB Dependencies
+        run: sudo apt-get update && sudo apt-get install -y libusb-1.0-0-dev
+
+      - name: Compile the App
+        run: gcc -o detect_mtk detect_mtk.c -lusb-1.0
+
+      - name: Upload Finished App
+        uses: actions/upload-artifact@v4
+        with:
+          name: finished-app-ubuntu
+          path: detect_mtk
+          
